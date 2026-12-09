@@ -43,3 +43,21 @@ class Menu:
             return True
 
         return False
+
+    def update_item(self, item_id, new_name, new_price):
+        item = self.search_item(item_id)
+
+        if not item:
+            return False
+
+        if not isinstance(new_name, str) or not new_name.strip():
+            raise ValueError("Item name cannot be empty")
+
+        if not isinstance(new_price, (int, float)) or isinstance(new_price, bool) or new_price <= 0:
+            raise ValueError("Price must be a positive number")
+
+        item["name"] = new_name.strip()
+        item["price"] = new_price
+
+        return True
+
