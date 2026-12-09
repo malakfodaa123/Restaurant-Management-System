@@ -4,7 +4,6 @@ class Menu:
         self.items = []
 
     def add_item(self, item_id, name, price):
-
         if not isinstance(name, str) or not name.strip():
             raise ValueError("Item name cannot be empty")
 
@@ -35,3 +34,12 @@ class Menu:
 
     def count_items(self):
         return len(self.items)
+
+    def remove_item(self, item_id):
+        item = self.search_item(item_id)
+
+        if item:
+            self.items.remove(item)
+            return True
+
+        return False
