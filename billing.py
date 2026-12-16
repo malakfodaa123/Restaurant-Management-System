@@ -26,3 +26,4 @@ class Billing:
             "discount_percentage": discount_percentage,
             "total": round(total, 2)
         }
+   
