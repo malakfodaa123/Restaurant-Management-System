@@ -67,3 +67,16 @@ def test_fixture_independence(menu):
     assert menu.count_items() == 1
 
 
+@pytest.mark.parametrize("price", [float("nan"), float("inf"), float("-inf")])
+def test_add_item_with_non_finite_price(price):
+    restaurant_menu = Menu()
+
+    with pytest.raises(ValueError):
+        restaurant_menu.add_item(3, "Burger", price)
+
+
+@pytest.mark.parametrize("price", [float("nan"), float("inf"), float("-inf")])
+def test_update_item_with_non_finite_price(menu, price):
+    with pytest.raises(ValueError):
+        menu.update_item(1, "Cheese Burger", price)
+

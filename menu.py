@@ -1,4 +1,7 @@
 
+import math
+
+
 class Menu:
     def __init__(self):
         self.items = []
@@ -7,7 +10,10 @@ class Menu:
         if not isinstance(name, str) or not name.strip():
             raise ValueError("Item name cannot be empty")
 
-        if not isinstance(price, (int, float)) or isinstance(price, bool) or price <= 0:
+        if (not isinstance(price, (int, float))
+                or isinstance(price, bool)
+                or not math.isfinite(price)
+                or price <= 0):
             raise ValueError("Price must be a positive number")
 
         if self.search_item(item_id):
@@ -53,11 +59,15 @@ class Menu:
         if not isinstance(new_name, str) or not new_name.strip():
             raise ValueError("Item name cannot be empty")
 
-        if not isinstance(new_price, (int, float)) or isinstance(new_price, bool) or new_price <= 0:
+        if (not isinstance(new_price, (int, float))
+                or isinstance(new_price, bool)
+                or not math.isfinite(new_price)
+                or new_price <= 0):
             raise ValueError("Price must be a positive number")
 
         item["name"] = new_name.strip()
         item["price"] = new_price
 
         return True
+
 
