@@ -59,3 +59,12 @@ def test_full_discount(billing):
 
 def test_zero_discount(billing):
     assert billing.apply_discount(300, 0) == 300
+
+
+
+def test_apply_discount_regression():
+    billing = Billing(None)
+
+    result = billing.apply_discount(200, 10)
+
+    assert result == 180
