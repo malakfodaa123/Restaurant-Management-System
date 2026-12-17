@@ -68,3 +68,8 @@ def test_remove_order(setup_orders):
 
 def test_remove_nonexistent_order(setup_orders):
     assert setup_orders.remove_order(99) == False
+
+@pytest.mark.parametrize("quantity", [-1, -5, 2.5, "two", True])
+def test_add_item_with_invalid_quantity_values(setup_orders, quantity):
+    with pytest.raises(ValueError):
+        setup_orders.add_item_to_order(1, 1, quantity)
