@@ -53,6 +53,18 @@ class Inventory:
 
         return None
 
+    def check_low_stock(self, threshold):
+        if not isinstance(threshold, int) or isinstance(threshold, bool) or threshold < 0:
+            raise ValueError("Threshold must be a non-negative integer")
+
+        low_stock_items = []
+
+        for item in self.items:
+            if item["quantity"] <= threshold:
+                low_stock_items.append(item)
+
+        return low_stock_items
+
     def count_items(self):
         return len(self.items)
 

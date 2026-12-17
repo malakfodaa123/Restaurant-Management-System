@@ -55,3 +55,20 @@ def test_count_items(inventory):
 
 def test_display_inventory(inventory):
     assert len(inventory.display_inventory()) == 2
+def test_check_low_stock(inventory):
+    result = inventory.check_low_stock(10)
+
+    assert len(result) == 1
+    assert result[0]["name"] == "Cheese"
+
+
+def test_check_low_stock_no_items(inventory):
+    result = inventory.check_low_stock(5)
+
+    assert result == []
+
+
+def test_check_low_stock_includes_threshold(inventory):
+    result = inventory.check_low_stock(20)
+
+    assert len(result) == 2
