@@ -10,13 +10,20 @@ class Customers:
         if not isinstance(phone, str) or not phone.strip():
             raise ValueError("Customer phone cannot be empty")
 
+        phone = phone.strip()
+
+        if (len(phone) != 11
+                or not phone.isdigit()
+                or not phone.startswith(("010", "011", "012", "015"))):
+            raise ValueError("Invalid Egyptian phone number")
+
         if self.search_customer(customer_id):
             return False
 
         customer = {
             "id": customer_id,
             "name": name.strip(),
-            "phone": phone.strip()
+            "phone": phone
         }
 
         self.customers.append(customer)

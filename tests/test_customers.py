@@ -65,3 +65,16 @@ def test_remove_nonexistent_customer():
     customers = Customers()
 
     assert customers.remove_customer(99) == False
+    
+@pytest.mark.parametrize("phone", [
+    "abc",
+    "010123",
+    "010123456789",
+    "02012345678",
+    "01012abc678"
+])
+def test_add_customer_with_invalid_phone(phone):
+    customers = Customers()
+
+    with pytest.raises(ValueError):
+        customers.add_customer(1, "Ahmed", phone)
